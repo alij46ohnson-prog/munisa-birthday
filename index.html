@@ -1,0 +1,690 @@
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+button {
+  border: 1px solid #e8b6ca88;
+  background: linear-gradient(135deg, #d69ab5, #a66d91);
+  color: #211421;
+  border-radius: 40px;
+  padding: 15px 30px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #d69ab555;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, #fff 70%, transparent),
+    radial-gradient(2px 2px at 80% 15%, #f5c9dc 70%, transparent),
+    radial-gradient(1px 1px at 70% 75%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 25% 80%, #f5c9dc 70%, transparent);
+  background-size: 190px 190px;
+  opacity: .45;
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.petal {
+  position: absolute;
+  top: -35px;
+  color: #efb9d1;
+  opacity: 0;
+  text-shadow: 0 0 12px #f3b6d4;
+  animation: falling linear infinite;
+}
+
+@keyframes falling {
+  0% {
+    transform: translate3d(0,-30px,0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .55; }
+  85% { opacity: .35; }
+  100% {
+    transform: translate3d(70px,110vh,0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* СТАРТОВАЯ СТРАНИЦА */
+
+#welcome {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.eyebrow {
+  color: #e8b6ca;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font: 11px Arial, sans-serif;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 76px);
+  font-weight: normal;
+  margin: 0 0 18px;
+  text-shadow: 0 0 35px #e7a5c655;
+}
+
+.intro {
+  color: #d8c5d1;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* ОБЩИЙ КОНТЕЙНЕР СЦЕН */
+
+#gift {
+  display: none;
+  width: 100%;
+  padding: 0 18px 70px;
+}
+
+.scene {
+  width: min(100%, 1100px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 35px 0 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.video-heading {
+  color: #d9a9c1;
+  letter-spacing: 4px;
+  font: 11px Arial, sans-serif;
+  margin-bottom: 24px;
+}
+
+/* ОРИГИНАЛЬНЫЕ ВИДЕО */
+
+.media-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scene-video {
+  display: block;
+  width: 100%;
+  height: 72svh;
+  max-height: 900px;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 14px;
+  box-shadow:
+    0 0 65px #d69ab533,
+    0 0 130px #d69ab511;
+}
+
+#bridgeVideo {
+  height: 48svh;
+  max-height: 520px;
+  margin: 0 auto 24px;
+  box-shadow:
+    0 0 50px #d69ab52a,
+    0 0 100px #d69ab510;
+}
+
+#secondVideo {
+  box-shadow:
+    0 0 65px #e9b5ce33,
+    0 0 130px #e9b5ce11;
+}
+
+.media-note {
+  color: #cbb0be;
+  font: 13px/1.5 Arial, sans-serif;
+  margin-top: 12px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.ghost-btn {
+  padding: 10px 20px;
+  background: transparent;
+  color: #e9bfd2;
+  border: 1px solid #e8b6ca66;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: .4px;
+}
+
+/* ТЕКСТ ПОД ПЕРВОЙ АНИМАЦИЕЙ */
+
+.scene-message {
+  width: min(100%, 680px);
+  margin-top: 35px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.scene-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter {
+  color: #f7e5ed;
+  font-size: clamp(19px, 3vw, 26px);
+  line-height: 1.85;
+  text-shadow: 0 0 18px #e8a9c455;
+}
+
+.line {
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8b6ca, transparent);
+  margin: 25px auto;
+}
+
+.signature {
+  color: #d9a9c1;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.flower {
+  font-size: 28px;
+  color: #eab8cf;
+  margin-top: 16px;
+  text-shadow: 0 0 20px #eab8cf;
+}
+
+/* ПЕРЕХОД КО ВТОРОЙ СЦЕНЕ */
+
+.transition-area {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 50px 15px 70px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.transition-area.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.transition-caption {
+  color: #cbb0be;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.secret-button {
+  padding: 13px 30px;
+  background: transparent;
+  color: #e9bfd2;
+  border: 1px solid #e8b6ca77;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+/* ВТОРАЯ СЦЕНА */
+
+#secondScene {
+  display: none;
+  animation: sceneAppear 1.2s ease both;
+}
+
+@keyframes sceneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.second-message {
+  width: min(100%, 680px);
+  margin-top: 35px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.second-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.secret-text {
+  color: #e8d2dd;
+  font-size: clamp(17px, 3vw, 21px);
+  line-height: 1.9;
+  text-shadow: 0 0 20px #e8a9c433;
+}
+
+.secret-heart {
+  display: block;
+  margin-top: 15px;
+  font-size: 26px;
+  color: #e9b5ce;
+  text-shadow: 0 0 20px #e9b5ce;
+}
+
+.back-button {
+  margin-top: 35px;
+  padding: 11px 25px;
+  background: transparent;
+  color: #e9bfd2;
+  border: 1px solid #e8b6ca66;
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  #gift {
+    padding: 0 12px 50px;
+  }
+
+  .scene {
+    padding: 25px 0 45px;
+  }
+
+  .scene-video {
+    height: 65svh;
+  }
+
+  #bridgeVideo {
+    height: 42svh;
+  }
+
+  .letter {
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .secret-text {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="petals"></div>
+
+<section id="welcome">
+  <div class="eyebrow">A little something for you</div>
+
+  <h1>Для Мунисы</h1>
+
+  <p class="intro">
+    Иногда самые красивые вещи<br>
+    не нуждаются в объяснениях.
+  </p>
+
+  <button id="openButton" type="button">
+    Открыть подарок ✨
+  </button>
+</section>
+
+<main id="gift">
+
+  <!-- ПЕРВАЯ СЦЕНА: САКУРА -->
+
+  <section id="firstScene" class="scene">
+
+    <div class="video-heading">
+      A LITTLE MOMENT FOR YOU
+    </div>
+
+    <div class="media-wrap">
+      <video
+        id="bouquetVideo"
+        class="scene-video"
+        playsinline
+        muted
+        autoplay
+        preload="auto"
+        disablepictureinpicture
+      >
+        <source src="bouquet.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div id="mediaNote" class="media-note" hidden>
+      Видео не загрузилось — но поздравление всё равно здесь.
+    </div>
+
+    <div class="controls-row">
+      <button id="soundButton" class="ghost-btn" type="button">
+        Звук: выкл
+      </button>
+
+      <button id="replayButton" class="ghost-btn" type="button">
+        Повторить сакуру
+      </button>
+    </div>
+
+    <div id="firstMessage" class="scene-message">
+
+      <div class="letter">
+        С днём рождения, Муниса. Желаю спокойствия,
+        сильных результатов и чтобы рядом были только
+        свои люди — и с меня повод улыбнуться вживую,
+        а не только по экрану.
+      </div>
+
+      <div class="line"></div>
+
+      <div class="signature">
+        Made just for you · C.K
+      </div>
+
+      <div class="flower">✿</div>
+
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД КО ВТОРОЙ СЦЕНЕ -->
+
+  <div id="transitionArea" class="transition-area">
+
+    <video
+      id="bridgeVideo"
+      class="scene-video"
+      playsinline
+      muted
+      loop
+      preload="metadata"
+      disablepictureinpicture
+    >
+      <source src="video/sakura_before_secret.mp4" type="video/mp4">
+    </video>
+
+    <div class="transition-caption">
+      Но это ещё не всё…
+    </div>
+
+    <button id="secretButton" class="secret-button" type="button">
+      Ещё кое-что… ✨
+    </button>
+
+  </div>
+
+  <!-- ВТОРАЯ СЦЕНА: ЛИЛИИ -->
+
+  <section id="secondScene" class="scene">
+
+    <div class="video-heading">
+      ANOTHER LITTLE SURPRISE
+    </div>
+
+    <div class="media-wrap">
+      <video
+        id="secondVideo"
+        class="scene-video"
+        playsinline
+        muted
+        loop
+        preload="metadata"
+        disablepictureinpicture
+      >
+        <source src="video/second_animation.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div id="secondMediaNote" class="media-note" hidden>
+      Вторая анимация пока не загрузилась.
+    </div>
+
+    <div id="secondMessage" class="second-message">
+
+      <div class="secret-text">
+        И знаешь…<br>
+
+        Я надеюсь, что в твоей жизни будет как можно
+        больше моментов, к которым захочется возвращаться.
+        Больше искренних улыбок, неожиданных радостей
+        и людей, рядом с которыми можно просто быть собой.
+
+        <br><br>
+
+        И пусть этот маленький подарок напомнит тебе,
+        что кто-то сегодня постарался сделать твой день
+        немного теплее.
+
+        <span class="secret-heart">♡</span>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="signature">
+        With a little warmth · C.K
+      </div>
+
+    </div>
+
+    <button id="backButton" class="back-button" type="button">
+      ← Вернуться к сакуре
+    </button>
+
+  </section>
+
+</main>
+
+<script>
+const welcome = document.getElementById("welcome");
+const gift = document.getElementById("gift");
+
+const bouquetVideo = document.getElementById("bouquetVideo");
+const bridgeVideo = document.getElementById("bridgeVideo");
+const secondVideo = document.getElementById("secondVideo");
+
+const firstScene = document.getElementById("firstScene");
+const secondScene = document.getElementById("secondScene");
+
+const firstMessage = document.getElementById("firstMessage");
+const secondMessage = document.getElementById("secondMessage");
+
+const transitionArea = document.getElementById("transitionArea");
+
+const openButton = document.getElementById("openButton");
+const secretButton = document.getElementById("secretButton");
+const backButton = document.getElementById("backButton");
+
+const soundButton = document.getElementById("soundButton");
+const replayButton = document.getElementById("replayButton");
+
+const mediaNote = document.getElementById("mediaNote");
+const secondMediaNote = document.getElementById("secondMediaNote");
+
+const petals = document.getElementById("petals");
+
+let petalsCreated = false;
+let messageTimer = null;
+let transitionTimer = null;
+
+function createPetals() {
+  if (petalsCreated) return;
+
+  petalsCreated = true;
+
+  for (let i = 0; i < 13; i++) {
+    const petal = document.createElement("span");
+
+    petal.className = "petal";
+    petal.textContent = "✿";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.fontSize = (10 + Math.random() * 12) + "px";
+    petal.style.animationDuration = (9 + Math.random() * 10) + "s";
+    petal.style.animationDelay = (-Math.random() * 15) + "s";
+
+    petals.appendChild(petal);
+  }
+}
+
+function showFirstMessage() {
+  clearTimeout(messageTimer);
+
+  messageTimer = setTimeout(() => {
+    firstMessage.classList.add("show");
+
+    transitionTimer = setTimeout(() => {
+      transitionArea.classList.add("show");
+      bridgeVideo.play().catch(() => {});
+    }, 1000);
+
+  }, 3000);
+}
+
+async function startBouquet() {
+  try {
+    bouquetVideo.currentTime = 0;
+    await bouquetVideo.play();
+    mediaNote.hidden = true;
+  } catch (error) {
+    mediaNote.hidden = false;
+  }
+
+  showFirstMessage();
+}
+
+openButton.addEventListener("click", () => {
+  welcome.style.display = "none";
+  gift.style.display = "block";
+
+  createPetals();
+  startBouquet();
+});
+
+soundButton.addEventListener("click", async () => {
+  bouquetVideo.muted = !bouquetVideo.muted;
+
+  soundButton.textContent = bouquetVideo.muted
+    ? "Звук: выкл"
+    : "Звук: вкл";
+
+  if (!bouquetVideo.muted && bouquetVideo.paused) {
+    try {
+      await bouquetVideo.play();
+    } catch (error) {
+      mediaNote.hidden = false;
+    }
+  }
+});
+
+replayButton.addEventListener("click", () => {
+  firstMessage.classList.remove("show");
+  transitionArea.classList.remove("show");
+  bridgeVideo.pause();
+
+  clearTimeout(messageTimer);
+  clearTimeout(transitionTimer);
+
+  startBouquet();
+});
+
+bouquetVideo.addEventListener("error", () => {
+  mediaNote.hidden = false;
+});
+
+secondVideo.addEventListener("error", () => {
+  secondMediaNote.hidden = false;
+});
+
+secretButton.addEventListener("click", async () => {
+  bouquetVideo.pause();
+  bridgeVideo.pause();
+
+  firstScene.style.display = "none";
+  transitionArea.style.display = "none";
+
+  secondScene.style.display = "flex";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  try {
+    secondVideo.currentTime = 0;
+    await secondVideo.play();
+    secondMediaNote.hidden = true;
+  } catch (error) {
+    secondMediaNote.hidden = false;
+  }
+
+  setTimeout(() => {
+    secondMessage.classList.add("show");
+  }, 3000);
+});
+
+backButton.addEventListener("click", () => {
+  secondVideo.pause();
+
+  secondScene.style.display = "none";
+  firstScene.style.display = "flex";
+  transitionArea.style.display = "block";
+  bridgeVideo.play().catch(() => {});
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (bouquetVideo.ended) {
+    bouquetVideo.currentTime = 0;
+    bouquetVideo.play().catch(() => {});
+  }
+});
+</script>
+
+</body>
+</html>
