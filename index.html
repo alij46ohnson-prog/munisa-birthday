@@ -1,3 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e19">
+<title>Для Мунисы 🌸</title>
+
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 30%, #39263e, #171321 55%, #0c0b13);
+  color: #fff4f6;
   font-family: Georgia, "Times New Roman", serif;
   text-align: center;
   overflow-x: hidden;
@@ -53,13 +74,13 @@ button:hover {
 
 @keyframes falling {
   0% {
-    transform: translate3d(0,-30px,0) rotate(0deg);
+    transform: translate3d(0, -30px, 0) rotate(0deg);
     opacity: 0;
   }
   12% { opacity: .55; }
   85% { opacity: .35; }
   100% {
-    transform: translate3d(70px,110vh,0) rotate(360deg);
+    transform: translate3d(70px, 110vh, 0) rotate(360deg);
     opacity: 0;
   }
 }
@@ -124,7 +145,7 @@ h1 {
   margin-bottom: 24px;
 }
 
-/* ОРИГИНАЛЬНЫЕ ВИДЕО */
+/* ВИДЕО */
 
 .media-wrap {
   width: 100%;
@@ -141,24 +162,18 @@ h1 {
   object-fit: contain;
   background: transparent;
   border-radius: 14px;
-  box-shadow:
-    0 0 65px #d69ab533,
-    0 0 130px #d69ab511;
+  box-shadow: 0 0 65px #d69ab533, 0 0 130px #d69ab511;
 }
 
 #bridgeVideo {
   height: 48svh;
   max-height: 520px;
   margin: 0 auto 24px;
-  box-shadow:
-    0 0 50px #d69ab52a,
-    0 0 100px #d69ab510;
+  box-shadow: 0 0 50px #d69ab52a, 0 0 100px #d69ab510;
 }
 
 #secondVideo {
-  box-shadow:
-    0 0 65px #e9b5ce33,
-    0 0 130px #e9b5ce11;
+  box-shadow: 0 0 65px #e9b5ce33, 0 0 130px #e9b5ce11;
 }
 
 .media-note {
@@ -378,10 +393,7 @@ h1 {
   <!-- ПЕРВАЯ СЦЕНА: САКУРА -->
 
   <section id="firstScene" class="scene">
-
-    <div class="video-heading">
-      A LITTLE MOMENT FOR YOU
-    </div>
+    <div class="video-heading">A LITTLE MOMENT FOR YOU</div>
 
     <div class="media-wrap">
       <video
@@ -402,17 +414,11 @@ h1 {
     </div>
 
     <div class="controls-row">
-      <button id="soundButton" class="ghost-btn" type="button">
-        Звук: выкл
-      </button>
-
-      <button id="replayButton" class="ghost-btn" type="button">
-        Повторить сакуру
-      </button>
+      <button id="soundButton" class="ghost-btn" type="button">Звук: выкл</button>
+      <button id="replayButton" class="ghost-btn" type="button">Повторить сакуру</button>
     </div>
 
     <div id="firstMessage" class="scene-message">
-
       <div class="letter">
         С днём рождения, Муниса. Желаю спокойствия,
         сильных результатов и чтобы рядом были только
@@ -422,20 +428,15 @@ h1 {
 
       <div class="line"></div>
 
-      <div class="signature">
-        Made just for you · C.K
-      </div>
+      <div class="signature">Made just for you · C.K</div>
 
       <div class="flower">✿</div>
-
     </div>
-
   </section>
 
   <!-- ПЕРЕХОД КО ВТОРОЙ СЦЕНЕ -->
 
   <div id="transitionArea" class="transition-area">
-
     <video
       id="bridgeVideo"
       class="scene-video"
@@ -448,23 +449,17 @@ h1 {
       <source src="video/sakura_before_secret.mp4" type="video/mp4">
     </video>
 
-    <div class="transition-caption">
-      Но это ещё не всё…
-    </div>
+    <div class="transition-caption">Но это ещё не всё…</div>
 
     <button id="secretButton" class="secret-button" type="button">
       Ещё кое-что… ✨
     </button>
-
   </div>
 
   <!-- ВТОРАЯ СЦЕНА: ЛИЛИИ -->
 
   <section id="secondScene" class="scene">
-
-    <div class="video-heading">
-      ANOTHER LITTLE SURPRISE
-    </div>
+    <div class="video-heading">ANOTHER LITTLE SURPRISE</div>
 
     <div class="media-wrap">
       <video
@@ -485,36 +480,27 @@ h1 {
     </div>
 
     <div id="secondMessage" class="second-message">
-
       <div class="secret-text">
         И знаешь…<br>
-
         Я надеюсь, что в твоей жизни будет как можно
         больше моментов, к которым захочется возвращаться.
         Больше искренних улыбок, неожиданных радостей
         и людей, рядом с которыми можно просто быть собой.
-
         <br><br>
-
         И пусть этот маленький подарок напомнит тебе,
         что кто-то сегодня постарался сделать твой день
         немного теплее.
-
         <span class="secret-heart">♡</span>
       </div>
 
       <div class="line"></div>
 
-      <div class="signature">
-        With a little warmth · C.K
-      </div>
-
+      <div class="signature">With a little warmth · C.K</div>
     </div>
 
     <button id="backButton" class="back-button" type="button">
       ← Вернуться к сакуре
     </button>
-
   </section>
 
 </main>
@@ -532,7 +518,6 @@ const secondScene = document.getElementById("secondScene");
 
 const firstMessage = document.getElementById("firstMessage");
 const secondMessage = document.getElementById("secondMessage");
-
 const transitionArea = document.getElementById("transitionArea");
 
 const openButton = document.getElementById("openButton");
@@ -550,28 +535,27 @@ const petals = document.getElementById("petals");
 let petalsCreated = false;
 let messageTimer = null;
 let transitionTimer = null;
+let secondMessageTimer = null;
 
 function createPetals() {
   if (petalsCreated) return;
-
   petalsCreated = true;
 
   for (let i = 0; i < 13; i++) {
     const petal = document.createElement("span");
-
     petal.className = "petal";
     petal.textContent = "✿";
     petal.style.left = Math.random() * 100 + "%";
     petal.style.fontSize = (10 + Math.random() * 12) + "px";
     petal.style.animationDuration = (9 + Math.random() * 10) + "s";
     petal.style.animationDelay = (-Math.random() * 15) + "s";
-
     petals.appendChild(petal);
   }
 }
 
 function showFirstMessage() {
   clearTimeout(messageTimer);
+  clearTimeout(transitionTimer);
 
   messageTimer = setTimeout(() => {
     firstMessage.classList.add("show");
@@ -580,7 +564,6 @@ function showFirstMessage() {
       transitionArea.classList.add("show");
       bridgeVideo.play().catch(() => {});
     }, 1000);
-
   }, 3000);
 }
 
@@ -599,17 +582,13 @@ async function startBouquet() {
 openButton.addEventListener("click", () => {
   welcome.style.display = "none";
   gift.style.display = "block";
-
   createPetals();
   startBouquet();
 });
 
 soundButton.addEventListener("click", async () => {
   bouquetVideo.muted = !bouquetVideo.muted;
-
-  soundButton.textContent = bouquetVideo.muted
-    ? "Звук: выкл"
-    : "Звук: вкл";
+  soundButton.textContent = bouquetVideo.muted ? "Звук: выкл" : "Звук: вкл";
 
   if (!bouquetVideo.muted && bouquetVideo.paused) {
     try {
@@ -624,10 +603,6 @@ replayButton.addEventListener("click", () => {
   firstMessage.classList.remove("show");
   transitionArea.classList.remove("show");
   bridgeVideo.pause();
-
-  clearTimeout(messageTimer);
-  clearTimeout(transitionTimer);
-
   startBouquet();
 });
 
@@ -645,13 +620,10 @@ secretButton.addEventListener("click", async () => {
 
   firstScene.style.display = "none";
   transitionArea.style.display = "none";
-
   secondScene.style.display = "flex";
+  secondMessage.classList.remove("show");
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
   try {
     secondVideo.currentTime = 0;
@@ -661,12 +633,14 @@ secretButton.addEventListener("click", async () => {
     secondMediaNote.hidden = false;
   }
 
-  setTimeout(() => {
+  clearTimeout(secondMessageTimer);
+  secondMessageTimer = setTimeout(() => {
     secondMessage.classList.add("show");
   }, 3000);
 });
 
 backButton.addEventListener("click", () => {
+  clearTimeout(secondMessageTimer);
   secondVideo.pause();
 
   secondScene.style.display = "none";
@@ -674,10 +648,7 @@ backButton.addEventListener("click", () => {
   transitionArea.style.display = "block";
   bridgeVideo.play().catch(() => {});
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
   if (bouquetVideo.ended) {
     bouquetVideo.currentTime = 0;
