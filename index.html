@@ -434,6 +434,7 @@ h1 {
     </div>
   </section>
 
+
   <!-- ПЕРЕХОД КО ВТОРОЙ СЦЕНЕ -->
 
   <div id="transitionArea" class="transition-area">
@@ -458,28 +459,20 @@ h1 {
 
   <!-- ВТОРАЯ СЦЕНА: ЛИЛИИ -->
 
-  <section id="secondScene" class="scene">
+  <section id="secondScene" class="scene" style="display:none;">
     <div class="video-heading">ANOTHER LITTLE SURPRISE</div>
 
-    <div class="media-wrap">
-      <video
-        id="secondVideo"
+    <div class="media-wrap" style="position:relative; overflow:hidden; border-radius:16px; background:#0d1020;">
+      <canvas
+        id="secondCanvas"
         class="scene-video"
-        playsinline
-        muted
-        loop
-        preload="metadata"
-        disablepictureinpicture
-      >
-        <source src="video/second_animation.mp4" type="video/mp4">
-      </video>
+        width="800"
+        height="450"
+        style="width:100%; height:auto; display:block;"
+      ></canvas>
     </div>
 
-    <div id="secondMediaNote" class="media-note" hidden>
-      Вторая анимация пока не загрузилась.
-    </div>
-
-    <div id="secondMessage" class="second-message">
+    <div id="secondMessage" class="second-message" style="display:block; opacity:1;">
       <div class="secret-text">
         И знаешь…<br>
         Я надеюсь, что в твоей жизни будет как можно
@@ -497,6 +490,85 @@ h1 {
 
       <div class="signature">With a little warmth · C.K</div>
     </div>
+  </section>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("secretButton");
+      const scene = document.getElementById("secondScene");
+      const msg = document.getElementById("secondMessage");
+      const canvas = document.getElementById("secondCanvas");
+      if (!btn || !scene || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const lilies = Array.from({ length: 14 }, (_, i) => ({
+        x: (canvas.width / 14) * i + Math.random() * 40,
+        y: Math.random() * canvas.height,
+        size: 16 + Math.random() * 18,
+        speedY: 0.35 + Math.random() * 0.65,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.015 + Math.random() * 0.02,
+        hue: 320 + Math.random() * 40
+      }));
+
+      let started = false;
+
+      function drawLily(l) {
+        ctx.save();
+        ctx.translate(l.x + Math.sin(l.sway) * 14, l.y);
+        ctx.rotate(Math.sin(l.sway) * 0.25);
+
+        for (let p = 0; p < 6; p++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(l.size * 0.55, -l.size * 0.45, 0, -l.size * 1.25);
+          ctx.quadraticCurveTo(-l.size * 0.55, -l.size * 0.45, 0, 0);
+          ctx.fillStyle = `hsla(${l.hue}, 85%, 88%, 0.92)`;
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(0, 0, l.size * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd166";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "#141833");
+        grad.addColorStop(1, "#2a193d");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (const l of lilies) {
+          drawLily(l);
+          l.y -= l.speedY;
+          l.sway += l.swaySpeed;
+          if (l.y < -l.size * 2) {
+            l.y = canvas.height + l.size * 2;
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      btn.addEventListener("click", () => {
+        scene.style.display = "block";
+        scene.classList.add("is-visible", "active");
+        if (msg) {
+          msg.style.display = "block";
+          msg.style.opacity = "1";
+        }
+        scene.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (!started) {
+          started = true;
+          animate();
+        }
+      });
+    })();
+  </script>
 
     <button id="backButton" class="back-button" type="button">
       ← Вернуться к сакуре
